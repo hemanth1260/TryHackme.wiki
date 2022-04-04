@@ -1,22 +1,20 @@
-#SMB:
+# SMB:
 
-## What is SMB:
+  ## What is SMB:
    1.  SMB - Server Message Block Protocol - is a client-server communication protocol used for sharing access to files, printers, serial ports and other resources on a network
    2.  The SMB protocol is known as a response-request protocol, meaning that it transmits multiple messages between the client and server to establish a connection. Clients connect to servers using TCP/IP (actually NetBIOS over TCP/IP as specified in RFC1001 and RFC1002), NetBEUI or IPX/SPX.
    3.  Microsoft Windows operating systems since Windows 95 have included client and server SMB protocol support. Samba, an open source server that supports the SMB protocol, was released for Unix systems.
 
-## Enumerating SMB:
+  ## Enumerating and Exploiting SMB:
     1. SMB can often be a great starting point for an attacker looking to discover sensitive information — you'd be surprised what is sometimes included on these shares.
     2. Look for open ports 139/445 for SMB
     3 Run enum4linux ip to get basic details about smb like share names, workgroup and OS versions.
-
-## Exploiting:
-    1. smbclient //10.10.244.174/profiles -U Anonymous -p 139   (used to connect to server using smbclient)
+    4. smbclient //10.10.244.174/profiles -U Anonymous -p 139   (used to connect to server using smbclient)
 (administrator, guest, krbtgt, domain admins, root)
-   2. You can see any users and take note of it about the shares also like ssh
-   3. Go to .ssh and see id_rsa
-   4. Download and chmod 600 id_rsa
-   6. ssh -i id_rsa cactus@ip_machine
+    5. You can see any users and take note of it about the shares also like ssh
+    6. Go to .ssh and see id_rsa
+    7. Download and chmod 600 id_rsa
+    8. ssh -i id_rsa cactus@ip_machine
   
 # TELNET:
 
